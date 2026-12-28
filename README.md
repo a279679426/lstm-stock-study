@@ -1,6 +1,8 @@
 # LSTM 时间序列练习
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [English](README.en.md) · [项目详情](https://a279679426.github.io/lstm-stock-study.html)
+
+## PyTorch LSTM 做下一步预测时，输入张量应该怎么排？
 
 用 120 个合成观测值练习 PyTorch LSTM 的张量形状、时间顺序切分和下一步预测。
 

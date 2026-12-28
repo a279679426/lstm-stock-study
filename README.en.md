@@ -1,6 +1,8 @@
 # LSTM Time-Series Exercise
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [Project details](https://a279679426.github.io/en/lstm-stock-study.html)
+
+## What input shape should I use for next-step forecasting with a PyTorch LSTM?
 
 Use 120 synthetic observations to explore PyTorch LSTM tensor shapes, chronological splits and one-step prediction.
 
