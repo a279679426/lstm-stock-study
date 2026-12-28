@@ -1,33 +1,29 @@
-# PyTorch LSTM 时间序列练习 / lstm-stock-study
+# LSTM 时间序列练习
 
-简体中文 · [English](README.en.md)
+**简体中文** · [English](README.en.md)
 
-**用合成序列演示 LSTM 输入维度、时间切分和下一步训练目标。**
+用 120 个合成观测值练习 PyTorch LSTM 的张量形状、时间顺序切分和下一步预测。
 
-Small PyTorch LSTM example with synthetic sequences.
+```mermaid
+flowchart LR
+  A["120 个观测值"] --> B["80 个训练点"] --> C["79 对输入与目标"] --> D["训练损失"]
+```
 
-适合从解释模型输入输出入手学习时序预测。
+## 快速开始
 
-## 当前范围
-
-练习示例，训练结果应在实际环境中重新验证。
-
----
-
-<!-- catalog-intro-end -->
-## LSTM Stock Study · 时间序列练习
-
-用合成序列练习 PyTorch LSTM 输入维度、时间切分和下一步预测。
-
-A small PyTorch LSTM exercise using a synthetic series and shifted training targets.
-
-## 五轮样例
+使用能安装 PyTorch 的 Python 环境。下面的命令读取内置 `sample.csv` 并训练五轮。
 
 ```sh
 python -m pip install -r requirements.txt
 python train.py --epochs 5
 ```
 
-[sample.csv](sample.csv) 是 120 个合成观测值，第一列为步号，第二列为 Close。也可用 `--csv path/to/file.csv` 指定相同结构的自有数据，`--plot` 显示曲线。
+按时间顺序取前 67% 共 80 个点训练。前 79 个点作为输入，后移一步的 79 个点作为目标。检查终端中的形状和每轮损失。
 
-按原时间顺序取前 67% 用于训练，输入从首个观测至倒数第二个观测，目标向后移动一步。脚本打印训练损失，未报告独立测试误差或策略收益。
+## 使用说明
+
+用 `--csv` 指向包含 step 和 Close 两列的文件，`--plot` 显示曲线。脚本输出训练损失，未计算独立测试误差或交易收益。
+
+## 相关文件
+
+[sample.csv](sample.csv) · [train.py](train.py) · [requirements.txt](requirements.txt)

@@ -1,13 +1,29 @@
-# lstm-stock-study
+# LSTM Time-Series Exercise
 
-English · [简体中文](README.md)
+[简体中文](README.md) · **English**
 
-**Small PyTorch LSTM example with synthetic sequences.**
+Use 120 synthetic observations to explore PyTorch LSTM tensor shapes, chronological splits and one-step prediction.
 
-Use the synthetic-series example to understand sequence shape and chronological splitting.
+```mermaid
+flowchart LR
+  A["120 observations"] --> B["80 training points"] --> C["79 shifted pairs"] --> D["Training loss"]
+```
 
-## Getting started
+## Quick start
 
-Check the starter commands in the original guide and install the Python requirements.
+Use a Python environment supported by PyTorch. These commands read `sample.csv` and train for five epochs.
 
-See the [project setup and source notes](README.md) for its configuration and runtime details.
+```sh
+python -m pip install -r requirements.txt
+python train.py --epochs 5
+```
+
+The first 67% gives 80 training observations. The first 79 values are inputs and the next 79 are shifted targets. Inspect the printed shapes and loss for each epoch.
+
+## Usage notes
+
+Use `--csv` for a file with step and Close columns and `--plot` for a chart. The script reports training loss. It does not measure held-out error or trading returns.
+
+## Files and resources
+
+[sample.csv](sample.csv) · [train.py](train.py) · [requirements.txt](requirements.txt)
